@@ -1,0 +1,32 @@
+/* base.css — design tokens, reset, typography, buttons, forms, tables (all pages) */
+:root{--p:#659287;--s:#88BDA4;--c1:#B1D3B9;--c2:#E6F2DD;--ink:#1d3530;--mute:#5d776f;--bad:#b4533f;--line:#d3e4cf;--r:14px}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--c2)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.2}
+h1{font-size:2rem}h2{font-size:1.25rem;margin-bottom:.8rem}
+a{color:var(--p)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sub{color:var(--mute)}
+.in{color:#3f7a62}.ex{color:var(--bad)}
+.btn{background:var(--p);color:#fff;border:0;padding:.7rem 1.2rem;border-radius:10px;font:600 1rem 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:#557d72}
+.btn.alt{background:var(--s);color:var(--ink)}.btn.alt:hover{background:var(--c1)}
+label{display:block;font-weight:600;font-size:.9rem;margin:0 0 .3rem}
+input,select{width:100%;padding:.7rem .8rem;border:1.5px solid var(--c1);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{border-color:var(--p)}
+.f{margin-bottom:1rem}
+.msg{color:var(--bad);font-size:.9rem;min-height:1.3rem;margin-bottom:.5rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.7rem .6rem;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:.85rem;color:var(--mute);font-weight:600}
+td.amt{text-align:right;font-weight:600;white-space:nowrap}
+.chip{background:var(--c2);padding:.15rem .6rem;border-radius:99px;font-size:.85rem}
+.empty{color:var(--mute);padding:1.5rem;text-align:center}
+.link{background:none;border:0;color:var(--p);cursor:pointer;font:inherit;text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .15s}.track i{transition:width .5s}}
+@media print{aside,.btn,.out{display:none}.app{display:block}body{background:#fff}}
+/* Show/hide password button */
+.pw{position:relative}
+.pw input{padding-right:2.9rem}
+.eye{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);background:none;border:0;padding:.45rem;border-radius:8px;color:var(--mute);cursor:pointer;display:flex}
+.eye:hover{color:var(--p);background:var(--c2)}

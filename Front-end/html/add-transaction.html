@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Add transaction · Penny Pot</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fraunces:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/app.css"></head><body data-page="add-transaction"><div class="app"><aside id="nav"></aside><main>
+<div class="head"><h1 id="t">Add transaction</h1></div>
+<form class="card" id="f" style="max-width:520px"><div class="seg"><button type="button" data-t="expense" class="on">Expense</button><button type="button" data-t="income">Income</button></div>
+<div class="f"><label for="a">Amount (₹)</label><input id="a" type="number" min="0.01" step="0.01" required></div>
+<div class="f"><label for="c">Category</label><select id="c"></select></div>
+<div class="f"><label for="d">Date</label><input id="d" type="date" required></div>
+<div class="f"><label for="n">Note (optional)</label><input id="n" maxlength="80"></div>
+<p class="msg" id="m" role="alert"></p><button class="btn">Save transaction</button> <a href="transactions.html">Cancel</a></form>
+</main></div><script src="../js/auth.js"></script><script src="../js/transactions.js"></script></body></html>
