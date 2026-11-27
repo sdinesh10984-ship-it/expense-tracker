@@ -21,6 +21,9 @@ app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 const web = ['public', 'Front-end', 'frontend'].map(d => path.join(__dirname, '..', d)).find(fs.existsSync);
 if (web) app.use(express.static(web)); else console.warn('Frontend folder not found next to Back-end.');
 
+// Fallback for hosts that don't serve public/index.html at '/' (e.g. Vercel)
+app.get('/', (req, res) => res.redirect('/html/login.html'));
+
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid request body.' });
   console.error(err);
