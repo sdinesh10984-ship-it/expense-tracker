@@ -1,14 +1,31 @@
 require('dotenv').config();
-const mysql = require('mysql2/promise');
+const mongoose = require('mongoose');
 
-module.exports = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  port: +process.env.DB_PORT || 3306,
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'expense_tracker',
-  waitForConnections: true,
-  connectionLimit: 10,
-  dateStrings: true,      // DATE columns come back as 'YYYY-MM-DD'
-  decimalNumbers: true    // DECIMAL columns come back as numbers
+mongoose.set('bufferCommands', false); // fail fast if the database isn't connected
+
+async function connect() {
+  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not set (add it to Back-end/.env)');
+  await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
+  await Promise.all([User.init(), Transaction.init()]); // make sure indexes exist
+}
+
+const User = mongoose.model('User', new mongoose.Schema({
+  name:         { type: String, required: true, trim: true, maxlength: 100 },
+  email:        { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 150 },
+  passwordHash: { type: String, required: true },
+  createdAt:    { type: Date, default: Date.now }
+}));
+
+const txSchema = new mongoose.Schema({
+  user:     { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  type:     { type: String, enum: ['income', 'expense'], required: true },
+  amount:   { type: Number, required: true, min: 0.01 },
+  category: { type: String, required: true, trim: true, maxlength: 50 },
+  note:     { type: String, default: '', trim: true, maxlength: 80 },
+  date:     { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ }, // 'YYYY-MM-DD'
+  createdAt:{ type: Date, default: Date.now }
 });
+txSchema.index({ user: 1, date: -1 });
+const Transaction = mongoose.model('Transaction', txSchema);
+
+module.exports = { connect, mongoose, User, Transaction };
