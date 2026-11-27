@@ -1,14 +1,10 @@
 {
-  "name": "penny-pot-backend",
+  "name": "penny-pot",
   "version": "2.0.0",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
-  },
-  "engines": {
-    "node": ">=18"
-  },
+  "private": true,
+  "main": "index.js",
+  "scripts": { "start": "node Back-end/server.js" },
+  "engines": { "node": ">=18" },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.6",

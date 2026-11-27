@@ -1,12 +1,18 @@
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const mongoose = require('mongoose');
 
 mongoose.set('bufferCommands', false); // fail fast if the database isn't connected
 
-async function connect() {
-  if (!process.env.MONGODB_URI) throw new Error('MONGODB_URI is not set (add it to Back-end/.env)');
-  await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
-  await Promise.all([User.init(), Transaction.init()]); // make sure indexes exist
+let pending = null; // cached so serverless cold starts connect once per instance
+function connect() {
+  if (mongoose.connection.readyState === 1) return Promise.resolve();
+  if (!process.env.MONGODB_URI) return Promise.reject(new Error('MONGODB_URI is not set (add it to Back-end/.env or Vercel settings)'));
+  if (!pending) {
+    pending = mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 })
+      .then(() => Promise.all([User.init(), Transaction.init()])) // make sure indexes exist
+      .catch(e => { pending = null; throw e; });
+  }
+  return pending;
 }
 
 const User = mongoose.model('User', new mongoose.Schema({
